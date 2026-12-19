@@ -1,0 +1,445 @@
+
+
+<!DOCTYPE html>
+
+<html lang="tr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Senin İçin 🤍</title>
+
+<style>
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    min-height: 100vh;
+
+    font-family: Georgia, serif;
+
+    background: linear-gradient(145deg, #fff3f4, #f9e5ed, #fff8f1);
+
+    color: #76515e;
+
+    overflow-x: hidden;
+
+}
+
+.background {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+.heart {
+
+    position: absolute;
+
+    bottom: -50px;
+
+    color: #e8a6b9;
+
+    opacity: 0;
+
+    animation: floatUp linear infinite;
+
+}
+
+@keyframes floatUp {
+
+    0% {
+
+        transform: translateY(0) rotate(0deg);
+
+        opacity: 0;
+
+    }
+
+    15% { opacity: .7; }
+
+    85% { opacity: .7; }
+
+    100% {
+
+        transform: translateY(-110vh) rotate(35deg);
+
+        opacity: 0;
+
+    }
+
+}
+
+.container {
+
+    position: relative;
+
+    z-index: 2;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 25px;
+
+}
+
+.card {
+
+    width: 100%;
+
+    max-width: 470px;
+
+    text-align: center;
+
+    padding: 45px 28px;
+
+    background: rgba(255,255,255,.65);
+
+    border: 1px solid rgba(255,255,255,.9);
+
+    border-radius: 28px;
+
+    box-shadow: 0 15px 60px rgba(166, 105, 126, .12);
+
+    backdrop-filter: blur(15px);
+
+    animation: appear 1.2s ease;
+
+}
+
+@keyframes appear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+h1 {
+
+    font-size: clamp(34px, 9vw, 48px);
+
+    font-weight: normal;
+
+    line-height: 1.3;
+
+    margin-bottom: 18px;
+
+}
+
+.subtitle {
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+    color: #987784;
+
+    margin-bottom: 30px;
+
+}
+
+.heart-icon {
+
+    font-size: 37px;
+
+    display: inline-block;
+
+    margin-bottom: 20px;
+
+    animation: heartbeat 2s infinite;
+
+}
+
+@keyframes heartbeat {
+
+    0%, 100% { transform: scale(1); }
+
+    15% { transform: scale(1.18); }
+
+    30% { transform: scale(1); }
+
+    45% { transform: scale(1.12); }
+
+}
+
+button {
+
+    border: none;
+
+    padding: 15px 32px;
+
+    border-radius: 50px;
+
+    background: #d994a9;
+
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    box-shadow: 0 7px 20px rgba(217,148,169,.3);
+
+    transition: .3s;
+
+}
+
+button:hover {
+
+    transform: translateY(-3px);
+
+    background: #c77f97;
+
+}
+
+.letter {
+
+    display: none;
+
+    opacity: 0;
+
+    margin-top: 30px;
+
+    text-align: left;
+
+    line-height: 2;
+
+    font-size: 16px;
+
+    white-space: pre-line;
+
+}
+
+.letter.show {
+
+    display: block;
+
+    animation: letterOpen 1.5s ease forwards;
+
+}
+
+@keyframes letterOpen {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+.signature {
+
+    text-align: center;
+
+    margin-top: 30px;
+
+    font-size: 18px;
+
+    color: #c47e96;
+
+    font-style: italic;
+
+}
+
+.footer {
+
+    margin-top: 35px;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #c49aa6;
+
+}
+
+@media(max-width: 480px) {
+
+    .card {
+
+        padding: 38px 23px;
+
+    }
+
+    .letter {
+
+        font-size: 15px;
+
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="background" id="background"></div>
+
+<main class="container">
+
+    <section class="card">
+
+        <div class="heart-icon">♡</div>
+
+        <h1>
+
+            Birtaneme ufak<br>
+
+            bir sürpriz🤏🏻
+
+        </h1>
+
+        <p class="subtitle">
+
+            Alttaki yere tıklaaa
+
+        </p>
+
+        <button id="openButton" onclick="openLetter()">
+
+            🤍
+
+        </button>
+
+        <div class="letter" id="letter">
+
+            <p>askım birtanem bebeğim  senin gibi bir sevgilim olduğu için çok şanslıyım iyiki benim sevgilimsin. hayatıma girdiğin günden beri hayatımı her anlamda güzelleştirdin ve hala güzelleştiriyorsun , her an yanımda oldun beni destekledin değer verdin ve dinledin birtanem. sana bir şey diyince yüzünde olan o gülümsemeni her gördüğümde ışıl ışıl parıldayan kahverengi gözlerini o minnos dudağını renkleri mükemmel olan saçlarını yumuşacık tatlıs olan yanağını her daim seven kalbini o sıcacık samimi yaklaşımını çok seviyorum balımmm benimmmm  ve daha daha sayamadığım her zerreni defalarca cokkkk seviyorummmm. iyiki benim sevgilim olmuşsun iyiki birbirimizi bulmuşuz birtanem Allah birlikteliğimizi cennete kadar ve cennette de sürdürsün inşallah güzelim iyiki hayatımdasın. bazen seni sinir etsem de bazen istemeden üzülerek kırsam da yada bunaltsamda her daim çok seviyprum seni bunlar ufak bi an sursede ikimizinde sevgisinin önüne geçemeyeceğini biliyorum aşkım. çok aşığım sana seni cookkk seviyorummmm bebeggimmm mevraammmm herrr zerreniiii defalarca öppüüyoruummmmmm güzeliiimmmm🤍🤍🤍</p>
+
+            <div class="signature">
+
+                ♡
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+
+            WITH LOVE · ♡
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+const background = document.getElementById("background");
+
+for (let i = 0; i < 18; i++) {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = Math.random() > 0.5 ? "♡" : "♥";
+
+    heart.style.left = Math.random() * 100 + "%";
+
+    heart.style.fontSize = (12 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration = (9 + Math.random() * 12) + "s";
+
+    heart.style.animationDelay = (Math.random() * 12) + "s";
+
+    background.appendChild(heart);
+
+}
+
+function openLetter() {
+
+    const letter = document.getElementById("letter");
+
+    const button = document.getElementById("openButton");
+
+    button.style.display = "none";
+
+    letter.classList.add("show");
+
+    setTimeout(() => {
+
+        letter.scrollIntoView({
+
+            behavior: "smooth",
+
+            block: "nearest"
+
+        });
+
+    }, 300);
+
+}
+
+</script>
+
+</body>
+
+</html>
